@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Product | Rentopedia Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../static/css/add_product.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside id="sidebar" class="sidebar collapsed">
+      <div class="sidebar-logo">
+  			<div class="logo-brand">
+    			<div class="logo-mark">R</div>
+    				<span class="logo-text nav-label">Rentopedia</span>
+  				</div>
+  			<button type="button" class="logo-toggle js-sidebar-toggle" aria-label="Collapse or expand sidebar">
+    			<svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm5 0v14"/></svg>
+  			</button>
+			</div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          <span class="nav-label">Dashboard</span><span class="tip">Dashboard</span>
+        </a>
+
+        <!-- Category dropdown -->
+        <div class="nav-group" id="categoryGroup">
+          <button type="button" class="nav-item" id="categoryToggle" aria-expanded="true">
+            <!-- <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-4.5-9 4.5m18 0v9l-9 4.5m9-13.5l-9 4.5m0 9l-9-4.5v-9m9 13.5v-9"/></svg> -->
+             <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
+            </svg>
+            <span class="nav-label">Category</span>
+            <svg class="icon chevron nav-label" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <span class="tip">Category</span>
+          </button>
+          <div class="submenu">
+            <a href="#" class="sub-item">Add Category</a>
+            <a href="#" class="sub-item">Sub Categories</a>
+            <a href="#" class="sub-item">Add Sub Categories</a>
+          </div>
+        </div>
+
+        <div class="nav-group open" id="productGroup">
+          <div class="nav-row">
+            <a href="product.html" class="nav-item">
+              <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-4.5-9 4.5m18 0v9l-9 4.5m9-13.5l-9 4.5m0 9l-9-4.5v-9m9 13.5v-9"/></svg>
+              <span class="nav-label">Products</span><span class="tip">Products</span>
+            </a>
+            <button type="button" class="submenu-toggle" aria-label="Show Products menu" aria-expanded="true">
+              <svg class="icon chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+          <div class="submenu">
+            <a href="add_product.html" class="sub-item active">Add Products</a>
+          </div>
+        </div>
+        
+        <a href="#l" class="nav-item">
+        <svg class="icon" fill="none" stroke="currentColor"
+             stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M7 3h10l4 4v14H3V3h4zm0 0v5h10V3M7 13h10M7 17h7"/>
+        </svg>
+        <span class="nav-label">Orders</span>
+        <span class="tip">Orders</span>
+      </a>
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-6.13a4 4 0 11-8 0 4 4 0 018 0zm6 2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="nav-label">Customers</span><span class="tip">Customers</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span class="nav-label">Sales Reports</span><span class="tip">Reports</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.3 4.3a1.7 1.7 0 013.4 0 1.7 1.7 0 002.5 1l.3-.1a1.7 1.7 0 012.1 2.1l-.1.3a1.7 1.7 0 001 2.5 1.7 1.7 0 010 3.4 1.7 1.7 0 00-1 2.5l.1.3a1.7 1.7 0 01-2.1 2.1l-.3-.1a1.7 1.7 0 00-2.5 1 1.7 1.7 0 01-3.4 0 1.7 1.7 0 00-2.5-1l-.3.1a1.7 1.7 0 01-2.1-2.1l.1-.3a1.7 1.7 0 00-1-2.5 1.7 1.7 0 010-3.4 1.7 1.7 0 001-2.5l-.1-.3a1.7 1.7 0 012.1-2.1l.3.1a1.7 1.7 0 002.5-1z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="nav-label">Settings</span><span class="tip">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            <span class="nav-label">Logout</span><span class="tip">Logout</span>
+        </a>
+     </div>
+    </aside>
+ 
+    <!-- ============ MAIN ============ -->
+    <main class="main"> 
+      <header class="page-header">
+        <div class="header-left">
+          <a href="#" class="icon-btn" aria-label="Back">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </a>
+          <div>
+            <h1>Add Product</h1>
+            <p>Fill in the details to list a new rental item</p>
+          </div>
+        </div>
+        <div class="header-user">
+  <span class="avatar">A</span>
+  <span class="user-name">Admin</span>
+</div>
+      </header>
+
+      <div class="content">
+        <div class="layout">
+
+          <!-- ============ FORM (follows the hand-drawn layout) ============ -->
+          <form id="productForm" novalidate>
+
+            <!-- Product Name, Category, Subcategory -->
+            <section class="card">
+              <h2 class="card-title">Basic information</h2>
+              <p class="card-sub">Name and where the product belongs.</p>
+
+              <div class="form-group">
+                <label class="label" for="name">Product Name <span class="req">*</span></label>
+                <input id="name" class="field" type="text" placeholder="e.g. Canon EOS 1500D DSLR Camera" />
+                <p class="error" hidden>Please enter a product name.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="label" for="category">Category <span class="req">*</span></label>
+                <select id="category" class="field">
+                  <option value="">Select main category</option>
+                </select>
+                <p class="error" hidden>Please choose a category.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="label" for="subcategory">Subcategory</label>
+                <select id="subcategory" class="field" disabled>
+                  <option value="">Select a category first</option>
+                </select>
+              </div>
+            </section>
+
+            <!-- Price, Quantity -->
+            <section class="card">
+              <h2 class="card-title">Pricing and stock</h2>
+              <p class="card-sub">Rental rate and how many units are available.</p>
+
+              <div class="form-group">
+                <label class="label" for="price">Price per day (₹) <span class="req">*</span></label>
+                <input id="price" class="field" type="number" min="0" step="1" placeholder="e.g. 500" />
+                <p class="error" hidden>Enter a valid price.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="label" for="quantity">Quantity <span class="req">*</span></label>
+                <input id="quantity" class="field" type="number" min="1" step="1" placeholder="e.g. 3" />
+                <p class="error" hidden>Enter at least 1.</p>
+              </div>
+            </section>
+
+            <!-- + Add Images (left) and Description (right) -->
+            <section class="card">
+              <h2 class="card-title">Images and description</h2>
+              <p class="card-sub">The first image is the cover shown on the listing.</p>
+
+              <div class="media-row">
+                <div>
+                  <div class="image-top">
+                    <label id="addImagesBtn" class="btn btn-small" for="imageInput">+ Add Images</label>
+                    <input id="imageInput" type="file" accept="image/*" multiple hidden />
+                    <span id="imgCount" class="image-count">0 / 5</span>
+                  </div>
+                  <div id="imageGrid" class="image-grid"></div>
+                  <p id="imageHint" class="image-hint">No images added yet. Up to 5.</p>
+                  <p id="imgErr" class="error" hidden>Please upload at least one image.</p>
+                </div>
+
+                <div>
+                  <label class="label" for="description">Description</label>
+                  <textarea id="description" class="field" rows="7" maxlength="500" placeholder="Write a short description highlighting key benefits and features"></textarea>
+                  <p class="char-count"><span id="descCount">0</span> / 500</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- + Add Features, then name / value box -->
+            <section class="card">
+              <h2 class="card-title">Features</h2>
+              <p class="card-sub">Add specs as a name and a value, like Brand and Canon.</p>
+
+              <button type="button" id="addFeature" class="btn btn-small">+ Add Features</button>
+              <div id="featureList" class="feature-list"></div>
+            </section>
+
+            <!-- Save Product -->
+            <div class="form-actions">
+  <button type="button" id="cancelBtn" class="btn">Cancel</button>
+  <button type="button" id="resetBtn" class="btn">Reset</button>
+  <button type="submit" class="btn btn-solid">Save Product</button>
+</div>
+          </form>
+
+          <!-- ============ PREVIEW ============ -->
+          <aside class="side-column">
+            <section class="card">
+              <div class="preview-head">
+                <h2 class="card-title">Live preview</h2>
+                <span class="preview-note">Updates as you type</span>
+              </div>
+              <p class="card-sub">Roughly how the card will look on the listing page.</p>
+
+              <article class="product-card">
+                <div class="pc-image">
+                  <img id="pvImage" alt="Product preview" hidden />
+                  <div id="pvPlaceholder" class="pc-placeholder">
+                    <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4-4 4 4 4-6 4 6M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
+                    <span>No image yet</span>
+                  </div>
+                  <span id="pvBadge" class="pc-badge" hidden></span>
+                </div>
+                <div class="pc-body">
+                  <h3 id="pvName" class="pc-name empty">Product name</h3>
+                  <p id="pvDesc" class="pc-desc">Your description will appear here.</p>
+                  <div id="pvFeatures" class="pc-features"></div>
+                  <div class="pc-bottom">
+                    <div>
+                      <p class="pc-from">Starting from</p>
+                      <p class="pc-price"><span id="pvPrice">₹0</span> <small>/ day</small></p>
+                    </div>
+                    <span class="pc-rent">Rent now</span>
+                  </div>
+                  <p id="pvStock" class="pc-stock" hidden></p>
+                </div>
+              </article>
+            </section>
+
+            <section class="card">
+              <h2 class="card-title">Visibility</h2>
+              <p class="card-sub">Hidden products are saved but not shown to customers.</p>
+              <label class="toggle">
+                <input id="visible" type="checkbox" checked />
+                <span class="switch"></span>
+                <span id="visibleText" class="toggle-text">Visible to customers</span>
+              </label>
+            </section>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="../../static/js/add_product.js"></script>
+</body>
+</html>
