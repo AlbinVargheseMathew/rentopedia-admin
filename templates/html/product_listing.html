@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Products | Rentopedia Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../static/css/product_listing.css">
+</head>
+<body>
+  <div class="app">
+    <aside id="sidebar" class="sidebar collapsed">
+      <div class="sidebar-logo">
+  			<div class="logo-brand">
+    			<div class="logo-mark">R</div>
+    				<span class="logo-text nav-label">Rentopedia</span>
+  				</div>
+  			<button type="button" class="logo-toggle js-sidebar-toggle" aria-label="Collapse or expand sidebar">
+    			<svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm5 0v14"/></svg>
+  			</button>
+			</div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          <span class="nav-label">Dashboard</span><span class="tip">Dashboard</span>
+        </a>
+
+        <!-- Category dropdown -->
+        <div class="nav-group" id="categoryGroup">
+          <button type="button" class="nav-item" id="categoryToggle" aria-expanded="false">
+            <!-- <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-4.5-9 4.5m18 0v9l-9 4.5m9-13.5l-9 4.5m0 9l-9-4.5v-9m9 13.5v-9"/></svg> -->
+             <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
+            </svg>
+            <span class="nav-label">Category</span>
+            <svg class="icon chevron nav-label" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <span class="tip">Category</span>
+          </button>
+          <div class="submenu">
+            <a href="#" class="sub-item">Add Category</a>
+            <a href="#" class="sub-item">Sub Categories</a>
+            <a href="#" class="sub-item">Add Sub Categories</a>
+          </div>
+        </div>
+
+        <div class="nav-group" id="productGroup">
+            <div class="nav-row">
+                <a href="../../templates/html/product_listing.html" class="nav-item active">
+                    <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-4.5-9 4.5m18 0v9l-9 4.5m9-13.5l-9 4.5m0 9l-9-4.5v-9m9 13.5v-9"/></svg>
+                    <span class="nav-label">Products</span><span class="tip">Products</span>
+                </a>
+                <button type="button" class="submenu-toggle" aria-label="Show Products menu" aria-expanded="false">
+                    <svg class="icon chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+            </div>
+            <div class="submenu">
+                <a href="../../templates/html/add_product.html" class="sub-item">Add Products</a>
+            </div>
+        </div>
+        <a href="#l" class="nav-item">
+        <svg class="icon" fill="none" stroke="currentColor"
+             stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M7 3h10l4 4v14H3V3h4zm0 0v5h10V3M7 13h10M7 17h7"/>
+        </svg>
+        <span class="nav-label">Orders</span>
+        <span class="tip">Orders</span>
+      </a>
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-6.13a4 4 0 11-8 0 4 4 0 018 0zm6 2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="nav-label">Customers</span><span class="tip">Customers</span>
+        </a>
+        
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span class="nav-label">Sales Reports</span><span class="tip">Reports</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.3 4.3a1.7 1.7 0 013.4 0 1.7 1.7 0 002.5 1l.3-.1a1.7 1.7 0 012.1 2.1l-.1.3a1.7 1.7 0 001 2.5 1.7 1.7 0 010 3.4 1.7 1.7 0 00-1 2.5l.1.3a1.7 1.7 0 01-2.1 2.1l-.3-.1a1.7 1.7 0 00-2.5 1 1.7 1.7 0 01-3.4 0 1.7 1.7 0 00-2.5-1l-.3.1a1.7 1.7 0 01-2.1-2.1l.1-.3a1.7 1.7 0 00-1-2.5 1.7 1.7 0 010-3.4 1.7 1.7 0 001-2.5l-.1-.3a1.7 1.7 0 012.1-2.1l.3.1a1.7 1.7 0 002.5-1z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="nav-label">Settings</span><span class="tip">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            <span class="nav-label">Logout</span><span class="tip">Logout</span>
+        </a>
+     </div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div class="header-left">
+          <div>
+            <h1>All Products</h1>
+            <p>View and manage your rental items</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="header-user">
+            <span class="avatar">A</span>
+            <span class="user-name">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="card">
+          <div class="card-head">
+  <div>
+    <h2 class="card-title">Product list</h2>
+    <p class="card-sub"><span id="productCount">0</span> products</p>
+  </div>
+  <a href="add_product.html" class="btn btn-solid">+ Add Product</a>
+</div>
+          <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Name</th>
+                <th>Image</th>
+                <th class="center">Quantity</th>
+                <th>Review</th>
+                <th>Active</th>
+                <th class="center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productRows"></tbody>
+          </table>
+          </div>
+          <div class="pagination" id="pagination">
+            <p class="page-info" id="pageInfo"></p>
+            <div class="page-buttons" id="pageButtons"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- One table row, copied by JavaScript for each product -->
+  <template id="rowTemplate">
+    <tr>
+      <td class="js-no"></td>
+      <td class="name js-name"></td>
+      <td><img class="row-thumb js-image" src="" alt=""></td>
+      <td class="center js-quantity"></td>
+      <td class="rating"><span class="star js-star" aria-hidden="true">&#9733;</span> <span class="js-rating"></span> <span class="count js-count"></span></td>
+      <td>
+        <label class="toggle">
+            <input type="checkbox" class="js-toggle" role="switch">
+            <span class="switch"></span>
+        </label>
+      </td>
+      <td class="center">
+        <div class="row-actions">
+          <button type="button" class="view-btn js-view">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+          <button type="button" class="delete-btn js-delete">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <dialog class="modal" id="productModal" aria-labelledby="modalName">
+    <div>
+      <div class="modal-header">
+        <h2 id="modalName"></h2>
+        <button type="button" class="icon-btn" id="modalClose" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <img class="modal-image" id="modalImage" src="" alt="">
+        <dl class="details">
+          <div><dt>Category</dt><dd id="modalCategory"></dd></div>
+          <div><dt>Subcategory</dt><dd id="modalSubcategory"></dd></div>
+          <div><dt>Rent</dt><dd id="modalPrice"></dd></div>
+          <div><dt>Quantity</dt><dd id="modalQuantity"></dd></div>
+          <div><dt>Review</dt><dd id="modalReview"></dd></div>
+          <div><dt>Status</dt><dd><span id="modalStatus"></span></dd></div>
+        </dl>
+        <p class="description" id="modalDescription"></p>
+        <div class="features" id="modalFeatures"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-sm" id="deleteModal" aria-labelledby="deleteTitle">
+    <div class="modal-header">
+      <h2 id="deleteTitle">Delete product?</h2>
+    </div>
+    <div class="modal-body">
+      <p class="description">This will remove <strong id="deleteName"></strong> from your listing. This can't be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="deleteCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="deleteConfirm">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../../static/js/product_listing.js"></script>
+</body>
+</html>
