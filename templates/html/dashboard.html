@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Rentopedia Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../static/css/product_listing.css">
+  <link rel="stylesheet" href="../../static/css/dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <aside id="sidebar" class="sidebar collapsed">
+      <div class="sidebar-logo">
+        <div class="logo-brand">
+          <div class="logo-mark">R</div>
+          <span class="logo-text nav-label">Rentopedia</span>
+        </div>
+        <button type="button" class="logo-toggle js-sidebar-toggle" aria-label="Collapse or expand sidebar">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm5 0v14"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="../../templates/html/dashboard.html" class="nav-item active">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          <span class="nav-label">Dashboard</span><span class="tip">Dashboard</span>
+        </a>
+
+        <!-- Category dropdown -->
+        <div class="nav-group" id="categoryGroup">
+          <button type="button" class="nav-item" id="categoryToggle" aria-expanded="false">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
+            </svg>
+            <span class="nav-label">Category</span>
+            <svg class="icon chevron nav-label" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <span class="tip">Category</span>
+          </button>
+          <div class="submenu">
+            <a href="#" class="sub-item">Add Category</a>
+            <a href="#" class="sub-item">Sub Categories</a>
+            <a href="#" class="sub-item">Add Sub Categories</a>
+          </div>
+        </div>
+
+        <div class="nav-group" id="productGroup">
+          <div class="nav-row">
+            <a href="../../templates/html/product_listing.html" class="nav-item">
+              <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-4.5-9 4.5m18 0v9l-9 4.5m9-13.5l-9 4.5m0 9l-9-4.5v-9m9 13.5v-9"/></svg>
+              <span class="nav-label">Products</span><span class="tip">Products</span>
+            </a>
+            <button type="button" class="submenu-toggle" aria-label="Show Products menu" aria-expanded="false">
+              <svg class="icon chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+          <div class="submenu">
+            <a href="../../templates/html/add_product.html" class="sub-item">Add Products</a>
+          </div>
+        </div>
+        <a href="#l" class="nav-item">
+        <svg class="icon" fill="none" stroke="currentColor"
+             stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M7 3h10l4 4v14H3V3h4zm0 0v5h10V3M7 13h10M7 17h7"/>
+        </svg>
+        <span class="nav-label">Orders</span>
+        <span class="tip">Orders</span>
+      </a>
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-6.13a4 4 0 11-8 0 4 4 0 018 0zm6 2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="nav-label">Customers</span><span class="tip">Customers</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span class="nav-label">Sales Reports</span><span class="tip">Reports</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.3 4.3a1.7 1.7 0 013.4 0 1.7 1.7 0 002.5 1l.3-.1a1.7 1.7 0 012.1 2.1l-.1.3a1.7 1.7 0 001 2.5 1.7 1.7 0 010 3.4 1.7 1.7 0 00-1 2.5l.1.3a1.7 1.7 0 01-2.1 2.1l-.3-.1a1.7 1.7 0 00-2.5 1 1.7 1.7 0 01-3.4 0 1.7 1.7 0 00-2.5-1l-.3.1a1.7 1.7 0 01-2.1-2.1l.1-.3a1.7 1.7 0 00-1-2.5 1.7 1.7 0 010-3.4 1.7 1.7 0 001-2.5l-.1-.3a1.7 1.7 0 012.1-2.1l.3.1a1.7 1.7 0 002.5-1z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="nav-label">Settings</span><span class="tip">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span class="nav-label">Logout</span><span class="tip">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Header (same pattern as the subcategory page) -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Dashboard</h1>
+          <p>Overview of your rental business</p>
+        </div>
+        <div class="topbar-user">
+          <span class="avatar">A</span>
+          <span>Admin</span>
+        </div>
+      </header>
+
+      <div class="dash">
+
+        <!-- LEFT COLUMN -->
+        <div class="dash-col">
+
+          <!-- Stat cards -->
+          <section class="dash-stats">
+            <article class="dash-stat featured">
+              <div class="dash-stat-top">
+                <span class="dash-stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13l8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+                </span>
+                <span class="pill up">+2.08%</span>
+              </div>
+              <p class="dash-stat-label">Total Revenue</p>
+              <div class="dash-stat-row">
+                <span class="dash-stat-value">₹4,82,300</span>
+                <span class="dash-stat-note">Revenue vs last month</span>
+              </div>
+            </article>
+
+            <article class="dash-stat">
+              <div class="dash-stat-top">
+                <span class="dash-stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                </span>
+                <span class="pill up">+12.4%</span>
+              </div>
+              <p class="dash-stat-label">Total Bookings</p>
+              <div class="dash-stat-row">
+                <span class="dash-stat-value">1,284</span>
+                <span class="dash-stat-note">Bookings vs last month</span>
+              </div>
+            </article>
+
+            <article class="dash-stat">
+              <div class="dash-stat-top">
+                <span class="dash-stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span class="pill down">-2.08%</span>
+              </div>
+              <p class="dash-stat-label">Customers</p>
+              <div class="dash-stat-row">
+                <span class="dash-stat-value">3,472</span>
+                <span class="dash-stat-note">Users vs last month</span>
+              </div>
+            </article>
+
+            <article class="dash-stat">
+              <div class="dash-stat-top">
+                <span class="dash-stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                </span>
+                <span class="pill up">+12.1%</span>
+              </div>
+              <p class="dash-stat-label">Total Rented Products</p>
+              <div class="dash-stat-row">
+                <span class="dash-stat-value">1,126</span>
+                <span class="dash-stat-note">Products vs last month</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Booking habits bar chart -->
+          <section class="dash-card dash-habits">
+            <div class="dash-head">
+              <div>
+                <h2>Booking Habits</h2>
+                <p>Track your customer booking habits</p>
+              </div>
+              <select class="dash-select" id="habitRange" aria-label="Range">
+                <option>This year</option>
+                <option>Last year</option>
+              </select>
+            </div>
+
+            <div class="dash-legend">
+              <span><i class="dot views"></i>Viewed product</span>
+              <span><i class="dot bookings"></i>Bookings</span>
+            </div>
+
+            <div class="dash-chart">
+              <div class="dash-yaxis" aria-hidden="true">
+                <span style="top:0%">600</span>
+                <span style="top:25%">450</span>
+                <span style="top:50%">300</span>
+                <span style="top:75%">150</span>
+                <span style="top:100%">0</span>
+              </div>
+              <div class="dash-plot" id="habitPlot">
+                <div class="dash-lines" aria-hidden="true">
+                  <i style="top:0%"></i><i style="top:25%"></i><i style="top:50%"></i><i style="top:75%"></i><i style="top:100%"></i>
+                </div>
+                <div class="dash-groups" id="habitGroups"></div>
+                <div class="dash-tip" id="habitTip"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="dash-col dash-col-right">
+
+          <!-- Rental statistics (concentric arcs) -->
+          <section class="dash-card">
+            <div class="dash-head">
+              <div>
+                <h2>Rental Statistic</h2>
+                <p>Track your rental activity</p>
+              </div>
+              <select class="dash-select" aria-label="Range">
+                <option>Today</option>
+                <option>This week</option>
+                <option>This month</option>
+              </select>
+            </div>
+
+            <div class="dash-donut">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <g transform="translate(200 0) scale(-1 1) rotate(-90 100 100)">
+                  <circle class="track" cx="100" cy="100" r="90" pathLength="100" stroke-dasharray="75 100"/>
+                  <circle class="track" cx="100" cy="100" r="71" pathLength="100" stroke-dasharray="75 100"/>
+                  <circle class="track" cx="100" cy="100" r="52" pathLength="100" stroke-dasharray="75 100"/>
+                  <circle class="arc" cx="100" cy="100" r="90" pathLength="100" stroke="#8B4DE8" stroke-dasharray="60 100"/>
+                  <circle class="arc" cx="100" cy="100" r="71" pathLength="100" stroke="#694FAF" stroke-dasharray="48 100"/>
+                  <circle class="arc" cx="100" cy="100" r="52" pathLength="100" stroke="#E5484D" stroke-dasharray="30 100"/>
+                </g>
+              </svg>
+              <div class="dash-donut-text">
+                <strong>286</strong>
+                <span>Active Rentals</span>
+                <em class="pill up">+5.34%</em>
+              </div>
+            </div>
+
+            <ul class="dash-cats">
+              <li>
+                <span class="dash-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span>
+                <span class="dash-cat-name">Electronics</span>
+                <span class="dash-cat-count">128</span>
+                <span class="pill up">+1.8%</span>
+              </li>
+              <li>
+                <span class="dash-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>
+                <span class="dash-cat-name">Vehicles</span>
+                <span class="dash-cat-count">94</span>
+                <span class="pill up">+2.3%</span>
+              </li>
+              <li>
+                <span class="dash-cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg></span>
+                <span class="dash-cat-name">Furniture</span>
+                <span class="dash-cat-count">64</span>
+                <span class="pill down">-1.04%</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Customer growth (bubbles) -->
+          <section class="dash-card dash-growth">
+            <div class="dash-head">
+              <div>
+                <h2>Customer Growth</h2>
+                <p>Track customers by locations</p>
+              </div>
+              <select class="dash-select" aria-label="Range">
+                <option>Today</option>
+                <option>This week</option>
+                <option>This month</option>
+              </select>
+            </div>
+
+            <div class="dash-growth-body">
+              <div class="dash-bubbles" aria-hidden="true">
+                <span class="b b1">2,417</span>
+                <span class="b b2">287</span>
+                <span class="b b3">2,281</span>
+                <span class="b b4">812</span>
+              </div>
+
+              <ul class="dash-locs">
+                <li>
+                  <div class="dash-loc-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kochi</div>
+                  <div class="dash-track"><span style="width:86%;background:#8B4DE8"></span></div>
+                </li>
+                <li>
+                  <div class="dash-loc-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Trivandrum</div>
+                  <div class="dash-track"><span style="width:72%;background:#694FAF"></span></div>
+                </li>
+                <li>
+                  <div class="dash-loc-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kollam</div>
+                  <div class="dash-track"><span style="width:36%;background:#A58BE0"></span></div>
+                </li>
+                <li>
+                  <div class="dash-loc-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Thrissur</div>
+                  <div class="dash-track"><span style="width:16%;background:#ADA8D5"></span></div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../../static/js/dashboard.js"></script>
+</body>
+</html>
