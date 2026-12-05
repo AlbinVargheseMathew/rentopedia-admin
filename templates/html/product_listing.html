@@ -28,27 +28,29 @@
 
         <!-- Category dropdown -->
         <div class="nav-group" id="categoryGroup">
-          <button type="button" class="nav-item" id="categoryToggle" aria-expanded="false">
-            <!-- <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-4.5-9 4.5m18 0v9l-9 4.5m9-13.5l-9 4.5m0 9l-9-4.5v-9m9 13.5v-9"/></svg> -->
-             <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
-            </svg>
-            <span class="nav-label">Category</span>
-            <svg class="icon chevron nav-label" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            <span class="tip">Category</span>
-          </button>
-          <div class="submenu">
-            <a href="#" class="sub-item">Add Category</a>
-            <a href="#" class="sub-item">Sub Categories</a>
-            <a href="#" class="sub-item">Add Sub Categories</a>
-          </div>
-        </div>
+  <div class="nav-row">
+    <a href="category_lising.html" class="nav-item">
+      <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
+      </svg>
+      <span class="nav-label">Category</span><span class="tip">Category</span>
+    </a>
+    <button type="button" class="submenu-toggle" id="categoryToggle" aria-label="Show Category menu" aria-expanded="false">
+      <svg class="icon chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    </button>
+  </div>
+  <div class="submenu">
+    <a href="add_category.html" class="sub-item">Add Category</a>
+    <a href="subcategory_listing.html" class="sub-item">Sub Categories</a>
+    <a href="add_subcategory.html" class="sub-item">Add Sub Categories</a>
+  </div>
+</div>
 
         <div class="nav-group" id="productGroup">
             <div class="nav-row">
-                <a href="../../templates/html/product_listing.html" class="nav-item active">
+                <a href="product_listing.html" class="nav-item active">
                     <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-4.5-9 4.5m18 0v9l-9 4.5m9-13.5l-9 4.5m0 9l-9-4.5v-9m9 13.5v-9"/></svg>
                     <span class="nav-label">Products</span><span class="tip">Products</span>
                 </a>
@@ -57,10 +59,10 @@
                 </button>
             </div>
             <div class="submenu">
-                <a href="../../templates/html/add_product.html" class="sub-item">Add Products</a>
+                <a href="add_product.html" class="sub-item">Add Products</a>
             </div>
         </div>
-        <a href="#l" class="nav-item">
+        <a href="order_listing.html" class="nav-item">
         <svg class="icon" fill="none" stroke="currentColor"
              stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round"
@@ -69,12 +71,12 @@
         <span class="nav-label">Orders</span>
         <span class="tip">Orders</span>
       </a>
-        <a href="#" class="nav-item">
+        <a href="user_listing.html" class="nav-item">
           <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-6.13a4 4 0 11-8 0 4 4 0 018 0zm6 2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span class="nav-label">Customers</span><span class="tip">Customers</span>
         </a>
         
-        <a href="#" class="nav-item">
+        <a href="sales_report.html" class="nav-item">
           <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
           <span class="nav-label">Sales Reports</span><span class="tip">Reports</span>
         </a>
